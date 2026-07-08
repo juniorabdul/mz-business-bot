@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MZ Business Bot</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>MZ Business Bot</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+
+<a href="/products">📦 Produtos</a>
+
+<a href="/clients">👥 Clientes</a>
+
+<a href="/orders">🛒 Pedidos</a>
+
+<a href="#">📊 Relatórios</a>
+
+<a href="/logout">🚪 Sair</a>
+
+</div>
+
+<div class="main">
+
+<h1>Olá, <%= user.username %></h1>
+
+<div class="cards">
+
+<div class="card">
+<h2>Produtos</h2>
+<p><%= totalProducts %></p>
+</div>
+
+<div class="card">
+<h2>Clientes</h2>
+<p><%= totalClients %></p>
+</div>
+
+<div class="card">
+<h2>Pedidos</h2>
+<p><%= totalOrders %></p>
+</div>
+
+<div class="card">
+<h2>Vendas</h2>
+<p>0 MT</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

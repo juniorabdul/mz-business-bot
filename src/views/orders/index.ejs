@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+<h2>MZ Business Bot</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/products">📦 Produtos</a>
+<a href="/clients">👥 Clientes</a>
+<a href="/orders">🛒 Pedidos</a>
+<a href="/logout">🚪 Sair</a>
+
+</div>
+
+<div class="main">
+
+<h1>🛒 Pedidos</h1>
+<div class="card">
+
+<h2>Total vendido</h2>
+
+<h1><%= Number(totalSales).toFixed(2) %> MT</h1>
+
+</div>
+
+<br>
+
+<form action="/orders" method="POST">
+
+<label>Cliente</label>
+
+<select name="client" required>
+
+<option value="">Selecione</option>
+
+<% clients.forEach(client=>{ %>
+
+<option value="<%= client.name %>">
+
+<%= client.name %>
+
+</option>
+
+<% }) %>
+
+</select>
+
+<br><br>
+
+<label>Produto</label>
+
+<select name="product" required>
+
+<option value="">Selecione</option>
+
+<% products.forEach(product=>{ %>
+
+<option value="<%= product.name %>">
+
+<%= product.name %>
+
+</option>
+
+<% }) %>
+
+</select>
+
+<br><br>
+
+<input
+type="number"
+name="quantity"
+placeholder="Quantidade"
+required>
+
+<button>
+
+Cadastrar Pedido
+
+</button>
+
+</form>
+
+<br>
+
+<table>
+
+<tr>
+
+<th>Qtd</th>
+<th>Total (MT)</th>
+<th>Status</th>
+<th>Ações</th>
+
+</tr>
+
+<% orders.forEach(order=>{ %>
+
+<tr>
+
+<td><%= order.client %></td>
+
+<td><%= order.product %></td>
+
+<td><%= order.quantity %></td>
+
+<td>
+<%= Number(order.total).toFixed(2) %> MT
+</td>
+
+<td>
+
+<% if(order.status==="Pendente"){ %>
+
+<span style="color:#f59e0b;font-weight:bold;">
+<%= order.status %>
+</span>
+
+<% }else{ %>
+
+<span style="color:#22c55e;font-weight:bold;">
+<%= order.status %>
+</span>
+
+<% } %>
+
+</td>
+
+<td>
+
+<a href="/orders/finish/<%= order.id %>">
+
+Finalizar
+
+</a>
+
+|
+
+<a href="/orders/delete/<%= order.id %>">
+
+Excluir
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+</body>
+</html>

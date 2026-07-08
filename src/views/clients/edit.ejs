@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editar Cliente</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+<h2>MZ Business Bot</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/products">📦 Produtos</a>
+<a href="/clients">👥 Clientes</a>
+<a href="/orders">🛒 Pedidos</a>
+<a href="/logout">🚪 Sair</a>
+
+</div>
+
+<div class="main">
+
+<h1>✏️ Editar Cliente</h1>
+
+<form action="/clients/update/<%= client.id %>" method="POST">
+
+<input
+type="text"
+name="name"
+value="<%= client.name %>"
+required>
+
+<input
+type="text"
+name="phone"
+value="<%= client.phone %>">
+
+<input
+type="email"
+name="email"
+value="<%= client.email %>">
+
+<button type="submit">
+Salvar Alterações
+</button>
+
+</form>
+
+<br>
+
+<a href="/clients">⬅ Voltar</a>
+
+</div>
+
+</body>
+</html>

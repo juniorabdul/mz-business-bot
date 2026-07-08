@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clientes</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+<h2>MZ Business Bot</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/products">📦 Produtos</a>
+<a href="/clients">👥 Clientes</a>
+<a href="/orders">🛒 Pedidos</a>
+<a href="/logout">🚪 Sair</a>
+
+</div>
+
+<div class="main">
+
+<h1>👥 Clientes</h1>
+
+<div class="card">
+
+<h2>Total de Clientes</h2>
+
+<h1><%= clients.length %></h1>
+
+</div>
+
+<br>
+
+<form action="/clients" method="GET">
+
+<input
+type="text"
+name="search"
+placeholder="Pesquisar cliente..."
+value="<%= search %>">
+
+<button type="submit">🔍 Pesquisar</button>
+
+</form>
+
+<br>
+
+<form action="/clients" method="POST">
+
+<input
+type="text"
+name="name"
+placeholder="Nome"
+required>
+
+<input
+type="text"
+name="phone"
+placeholder="Telefone">
+
+<input
+type="email"
+name="email"
+placeholder="Email">
+
+<button type="submit">
+Cadastrar Cliente
+</button>
+
+</form>
+
+<br>
+
+<table>
+
+<tr>
+<th>Nome</th>
+<th>Telefone</th>
+<th>Email</th>
+<th>Ação</th>
+</tr>
+
+<% clients.forEach(client => { %>
+
+<tr>
+
+<td><%= client.name %></td>
+<td><%= client.phone %></td>
+<td><%= client.email %></td>
+
+<td>
+
+<a href="/clients/edit/<%= client.id %>">
+✏️ Editar
+</a>
+
+|
+
+<a href="/clients/delete/<%= client.id %>">
+🗑 Excluir
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+</body>
+</html>
